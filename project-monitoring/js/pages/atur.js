@@ -48,7 +48,7 @@ function pgSettings(){
 
     <form data-form="conn" style="display:flex;flex-direction:column;gap:12px">
       <label class="f">URL Web App
-        <input class="in" id="curl" value="${esc(API.url())}"https://script.google.com/macros/s/AKfycbxnZCnPRuIis3D8hWngU0iMTPGMrKWqmUIAeeJkttqw3ErWJbqdq0X_3wfLxlN5khyZ/exec" inputmode="url">
+        <input class="in" id="curl" value="${esc(API.url())}" placeholder="https://script.google.com/macros/s/…/exec" inputmode="url">
       </label>
       <label class="f">Kode rahasia
         <input class="in" id="ckey" type="password" value="${esc(API.key())}" autocomplete="off">
