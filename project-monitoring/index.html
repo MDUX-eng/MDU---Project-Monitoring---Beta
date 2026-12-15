@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Monitoring</title>
+<meta name="description" content="Papan kerja pribadi: area, divisi, proyek, pekerjaan, kurva S, catatan dan force majeure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="demoBar" class="demobar" hidden>Mode demo · data contoh, tersimpan di browser ini saja</div>
+<div id="keyBar" class="demobar" style="background:var(--red);color:#fff" hidden>Kode rahasia berubah — perbarui di <a href="#atur" style="color:#fff">Atur</a>. Perubahan lo tetap disimpan di browser dan dikirim setelah kodenya benar.</div>
+<header class="top">
+ <div class="bar">
+  <div class="brand"><a class="H" href="#hari-ini">Project Monitoring</a><small id="today"></small><span id="sync" class="sync"><i></i><span>Siap</span></span><button type="button" id="pend" class="sync err" data-act="retry" hidden style="background:transparent;border:0;cursor:pointer;color:#FFB199;text-decoration:underline"></button></div>
+  <nav class="nav" aria-label="Menu utama">
+   <a href="#hari-ini" data-r="hari-ini">Hari ini</a>
+   <a href="#proyek" data-r="proyek">Proyek</a>
+   <a href="#kurva-s" data-r="kurva-s">Kurva S</a>
+   <a href="#catatan" data-r="catatan">Catatan</a>
+   <a href="#atur" data-r="atur">Atur</a>
+  </nav>
+ </div>
+ <div id="band"></div>
+</header>
+<main id="app" class="wrap"><p class="mute">Memuat…</p></main>
+<nav class="bnav" aria-label="Menu bawah">
+ <a href="#hari-ini" data-r="hari-ini">Hari ini</a>
+ <a href="#proyek" data-r="proyek">Proyek</a>
+ <a href="#kurva-s" data-r="kurva-s">Kurva S</a>
+ <a href="#catatan" data-r="catatan">Catatan</a>
+ <a href="#atur" data-r="atur">Atur</a>
+</nav>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/util.js"></script>
+<script src="js/state.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/quickadd.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui/toast-tips.js"></script>
+<script src="js/ui/shared.js"></script>
+<script src="js/pages/hari-ini.js"></script>
+<script src="js/pages/proyek.js"></script>
+<script src="js/pages/detail-proyek.js"></script>
+<script src="js/pages/kurva-s.js"></script>
+<script src="js/pages/catatan.js"></script>
+<script src="js/pages/atur.js"></script>
+<script src="js/ui/render.js"></script>
+<script src="js/dialogs/dialog.js"></script>
+<script src="js/dialogs/task-status.js"></script>
+<script src="js/dialogs/tabel-pekerjaan.js"></script>
+<script src="js/dialogs/wizard.js"></script>
+<script src="js/dialogs/atur-pekerjaan.js"></script>
+<script src="js/dialogs/update-progres.js"></script>
+<script src="js/dialogs/revisi.js"></script>
+<script src="js/dialogs/force-majeure.js"></script>
+<script src="js/dialogs/catatan.js"></script>
+<script src="js/dialogs/quick-task.js"></script>
+<script src="js/dialogs/proyek-area.js"></script>
+<script src="js/dialogs/hapus.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

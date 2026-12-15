@@ -1,0 +1,14 @@
+'use strict';
+/* ========== KURVA S ========== */
+function pgCurve(){
+ const ps=S.data.Projects.filter(p=>isActive(p)&&inArea(projArea(p)));
+ let sel=S.ui.curveP;if(sel!=='all'&&!ps.find(p=>p.id===sel))sel='all';
+ const pids=sel==='all'?ps.map(p=>p.id):[sel],cb=calc.combined(pids);
+ const band=`<div class="band"><div class="pghead"><div><h1 class="H">Kurva S</h1><p>${sel==='all'?'Gabungan '+ps.length+' proyek aktif':esc(ix().proj.get(sel).name)}</p></div></div>
+ <div class="stats s4"><div class="stat"><div class="l">Rencana s.d. hari ini</div><div class="v">${pct(cb.plan)}</div></div><div class="stat acc"><div class="l">Realisasi</div><div class="v">${pct(cb.actual)}</div></div><div class="stat ${cb.st.k==='late'?'bad':''}"><div class="l">Deviasi ${tip('dev')}</div><div class="v ${cb.st.c==='red'?'red':cb.st.c==='amber'?'amber':cb.st.c==='green'?'green':''}">${cb.n?pctS(cb.dev):'—'}</div><div class="s">${cb.n?esc(cb.st.l):''}</div></div><div class="stat"><div class="l">Proyek dihitung</div><div class="v">${cb.n}</div></div></div></div>`;
+ const rows=ps.map(p=>calc.project(p.id)).sort((a,b)=>a.dev-b.dev);
+ const main=`<div class="spread">${areaPills()}<label class="row" style="font-size:14px">Proyek <select class="in" style="width:auto;min-width:220px" data-in="curveP"><option value="all">Semua proyek aktif</option>${ps.map(p=>`<option value="${esc(p.id)}" ${p.id===sel?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label></div>
+ <section class="card"><div class="spread" style="margin-bottom:6px"><h2 class="h2" style="font-size:24px">${sel==='all'?'Kurva S gabungan':esc(ix().proj.get(sel).name)}</h2>${legend}</div><svg class="curve" id="${(()=>{const id='c'+(++chId);CH[id]={pids};return id})()}" style="height:300px" role="img" aria-label="Kurva S"></svg></section>
+ ${rows.length?`<div class="scroll"><table class="t fx" style="min-width:640px"><thead><tr><th scope="col" style="width:34%">Proyek</th><th scope="col" style="width:14%" class="num">Rencana</th><th scope="col" style="width:14%" class="num">Realisasi</th><th scope="col" style="width:14%" class="num">Deviasi</th><th scope="col" style="width:24%">Status</th></tr></thead><tbody>${rows.map(r=>`<tr><th scope="row" style="font-weight:600"><a href="#proyek/${encodeURIComponent(r.pid)}" style="text-decoration:none">${esc(r.p.name)}</a><div class="mute" style="font-size:12px;font-weight:400">${esc(pathOf(r.p))}</div></th><td class="num">${pct(r.plan,1)}</td><td class="num">${pct(r.actual,1)}</td><td class="num">${r.total?pctS(r.dev):'—'}</td><td>${stChip(r,false)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Gabungan</td><td class="num">${pct(cb.plan,1)}</td><td class="num">${pct(cb.actual,1)}</td><td class="num">${cb.n?pctS(cb.dev):'—'}</td><td>${cb.n?esc(cb.st.l):''}</td></tr></tfoot></table></div>`:'<div class="empty">Belum ada proyek aktif.</div>'}`;
+ return {band,main};
+}
