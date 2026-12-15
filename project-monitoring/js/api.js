@@ -1,6 +1,6 @@
 'use strict';
 /* URL Web App bawaan (boleh publik). Kode rahasia TIDAK pernah ditaruh di sini: diisi di halaman Atur. */
-const DEFAULT_URL='https://script.google.com/macros/s/AKfycbxnZCnPRuIis3D8hWngU0iMTPGMrKWqmUIAeeJkttqw3ErWJbqdq0X_3wfLxlN5khyZ/exec';
+const DEFAULT_URL='https://script.google.com/macros/s/AKfycbxYQMzybXOt0iNB-x8smEd_BuyNTqnlkeOopc29hHysN6csrnuPEqbjjFjNsxI7EK-9/exec';
 /* ========== data layer ========== */
 const MSG_NET='Tidak bisa terhubung ke server. Cek internet atau URL.';
 const MSG_JSON='URL ini tidak mengembalikan data Project Monitoring. Cek lagi URL Web App (harus berakhiran /exec).';
