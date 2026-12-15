@@ -1,4 +1,6 @@
 'use strict';
+/* URL Web App bawaan (boleh publik). Kode rahasia TIDAK pernah ditaruh di sini: diisi di halaman Atur. */
+const DEFAULT_URL='https://script.google.com/macros/s/AKfycbxnZCnPRuIis3D8hWngU0iMTPGMrKWqmUIAeeJkttqw3ErWJbqdq0X_3wfLxlN5khyZ/exec';
 /* ========== data layer ========== */
 const MSG_NET='Tidak bisa terhubung ke server. Cek internet atau URL.';
 const MSG_JSON='URL ini tidak mengembalikan data Project Monitoring. Cek lagi URL Web App (harus berakhiran /exec).';
@@ -12,7 +14,7 @@ async function call(url,opts){
 }
 const API={
  queue:[],busy:false,paused:'',wc:0,reloadAfter:false,retryT:null,retryN:0,
- mode(){return ls.get('pm-mode')||''},url(){return ls.get('pm-url')||''},key(){return ls.get('pm-key')||''},
+ mode(){return ls.get('pm-mode')||''},url(){return ls.get('pm-url')||DEFAULT_URL},key(){return ls.get('pm-key')||''},
  async get(url,key,action){const j=await call(url+(url.includes('?')?'&':'?')+'action='+(action||'all')+'&key='+encodeURIComponent(key),{cache:'no-store'});if(!j.ok){const x=new Error(j.error||'Gagal memuat');x.key=isKeyErr(j.error);throw x}if(!action&&!j.data)throw new Error(MSG_JSON);return j},
  saveQ(){if(API.queue.length)ls.set('pm-queue-v1',JSON.stringify({url:API.url(),queue:API.queue}));else ls.del('pm-queue-v1');pendUI()},
  restoreQ(){const q=jparse(ls.get('pm-queue-v1'),null);if(q&&q.url===API.url()&&Array.isArray(q.queue)&&q.queue.length)API.queue=q.queue;pendUI()},
