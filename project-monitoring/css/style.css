@@ -1,4 +1,4 @@
-:root{--ink:#111;--bg:#fff;--soft:#F4F2EF;--line:#E4E1DC;--field:#D9D5CF;--mute:#5F5C58;--mute2:#8A857F;--acc:#FF4A1C;--red:#C21A0B;--red2:#A3160A;--redbg:#FDE3DF;--green:#0B6B3D;--greenbg:#DFF3E8;--amber:#7A4100;--amberbg:#FDF0D9;--dark2:#3A3633;--onDark:#B9B4AE;
+:root{--ink:#111;--bg:#fff;--soft:#F4F2EF;--line:#E4E1DC;--field:#D9D5CF;--mute:#5F5C58;--mute2:#8A857F;--acc:#FF4A1C;--red:#C21A0B;--red2:#A3160A;--redbg:#FDE3DF;--green:#0B6B3D;--greenbg:#DFF3E8;--amber:#7A4100;--amberbg:#FDF0D9;--dark2:#3A3633;--onDark:#D2CCC6;
 --head:'Sofia Sans Condensed','Arial Narrow',system-ui,sans-serif;--body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -248,3 +248,50 @@ dialog::backdrop{background:rgba(17,17,17,.55)}
  .h2{font-size:24px}
  #toast{bottom:86px}
 }
+
+/* ===== Dashboard (versi baca-mudah) ===== */
+.logo{display:inline-flex;align-items:center;gap:10px}
+.logo img{border-radius:7px;flex:none}
+.beta{font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.3px;color:var(--ink);background:var(--acc);padding:2px 8px;border-radius:999px;vertical-align:middle;position:relative;top:-3px}
+.dash-title{font-size:40px;color:#fff;margin:4px 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:#1E1C1B;border:1px solid #2E2A28;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.kpi .l{font-size:15px;font-weight:600;color:#fff;display:flex;align-items:center;gap:6px}
+.kpi .v{font-family:var(--head);font-weight:800;font-size:46px;line-height:1;color:#fff}
+.kpi .v .of{font-size:28px;color:var(--onDark)}
+.kpi .s{font-size:14px;color:var(--onDark)}
+.kpi .kbar{height:6px;background:#3A3633;border-radius:3px;overflow:hidden;margin:6px 0 2px}
+.kpi .kbar>b{display:block;height:100%;background:var(--acc)}
+.kpi.bad{border-color:#7A1A12;background:#2A1513}
+.kpi.bad .v{color:#FF8A7D}
+.kpi.warn .v{color:#FFC27A}
+.h2.sm{font-size:24px;margin-bottom:10px}
+.h2.red,.h3.red{color:var(--red2)}
+.fmcard{background:#FDF1EF;border:1px solid #F5C9C2;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column}
+.fmcard .h2{margin-bottom:6px}
+.fmrow{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #F1D3CD;flex-wrap:wrap}
+.fmicon{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.fmx{flex:1 1 220px}
+.fmx .t{font-size:17px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.fmx .m{font-size:14px;color:#6B3A33;overflow-wrap:anywhere}
+.btn.red{color:var(--red);border-color:var(--red);font-weight:600;background:#fff}
+.btn.red:hover{background:var(--red);color:#fff}
+.list.ro{display:flex;flex-direction:column}
+.trow.ro{display:flex;align-items:center;gap:12px;padding:12px 10px;margin:0 -10px;border:0;border-top:1px solid var(--line);background:transparent;text-align:left;text-decoration:none;color:inherit;cursor:pointer;border-radius:0}
+.trow.ro:hover{background:var(--soft)}
+.trow.ro .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--mute2)}
+.trow.ro .dot.red{background:var(--red)}
+.trow.ro .dot.orange{background:var(--acc)}
+.trow.ro .tx{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+.trow.ro .n{font-size:16px;font-weight:500;overflow-wrap:anywhere}
+.trow.ro .m{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.trow.ro .cx{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:50%}
+.trow.ro .go{flex:none;font-size:22px;color:var(--mute2);line-height:1}
+.trow.ro.fokus .n{font-size:17px;font-weight:600}
+.list.ro .h3{font-size:15px;margin:14px 0 4px}
+.nrow{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:transparent;padding:10px 0;cursor:pointer;color:inherit}
+.nrow:hover .b{text-decoration:underline}
+.nrow .m{font-size:13px;color:var(--mute)}
+.nrow .b{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.dash-title{font-size:32px;margin-bottom:12px}.kpi{padding:12px 14px}.kpi .v{font-size:36px}.kpi .s{font-size:13px}.trow.ro .cx{max-width:40%}.beta{top:-2px}.logo img{width:26px;height:26px}}

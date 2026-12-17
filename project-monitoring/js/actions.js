@@ -11,6 +11,21 @@ function quickAdd(){
  else{row={id:uid('t'),type:'quick',title:r.title,areaId:S.area!=='all'?S.area:'',due:r.due,priority:r.priority||'2',status:'todo',created:now,updated:now};msg='Quick task ditambah'}
  S.ui.qa='';S.ui.refocus='qa';API.commit([up('Tasks',row)],msg);
 }
+function quickNote(){
+ const inp=$('#dn');if(!inp)return;const raw=inp.value.trim();if(!raw)return toast('Catatannya masih kosong',{err:true});
+ const r=parseQuick(raw),X=ix(),now=nowIso(),T=today();
+ if(r.ambig)return toast('#'+r.projectToken+' cocok '+r.ambig.length+' proyek. Ketik lebih spesifik.',{err:true});
+ if(r.projectToken&&!r.projectId)return toast('Proyek #'+r.projectToken+' nggak ketemu',{err:true});
+ if(r.type==='fm'){
+  if(!r.title)return toast('Judulnya belum ada',{err:true});
+  const row={id:uid('t'),type:'fm',title:r.title,projectId:r.projectId,areaId:r.projectId?projArea(X.proj.get(r.projectId)):(S.area!=='all'?S.area:''),happenedAt:now,urgency:'darurat',due:r.due||T,priority:'1',status:'todo',created:now,updated:now};
+  S.ui.dn='';S.ui.refocus='dn';return API.commit([up('Tasks',row)],'Force majeure dicatat');
+ }
+ let body=raw.replace(/(^|\s)!fm\b/i,' ');if(r.projectToken)body=body.replace('#'+r.projectToken,' ');body=body.replace(/\s+/g,' ').trim();
+ if(!body)return toast('Catatannya masih kosong',{err:true});
+ S.ui.dn='';S.ui.refocus='dn';
+ noteSave({body,kind:'catatan',projectId:r.projectId||'',areaId:r.projectId?'':(S.area!=='all'?S.area:''),taskId:'',pinned:false});
+}
 function check(id){
  const t=ix().task.get(id);if(!t)return;const s=calc.taskStatus(t),prev=Object.assign({},t);
  if(t.type==='fm'){if(s==='done')API.commit([up('Tasks',Object.assign({},t,{status:'todo',doneAt:'',updated:nowIso()}))],'Dibuka lagi');else fmDoneDlg(id);return}
@@ -40,7 +55,7 @@ async function connSave(){
  if(changed){if(API.queue.length)toast(API.queue.length+' perubahan lama dibuang karena ganti URL Sheet',{err:true});API.queue=[];ls.del('pm-cache-v1')}
  if(changed||!wasSheets){setData(emptyData());S.loaded=false}
  ls.set('pm-url',url);ls.set('pm-key',key);ls.set('pm-mode','sheets');API.saveQ();API.paused='';keyBar(false);
- try{await API.load();toast('Tersambung ke Google Sheets');location.hash='#hari-ini';render()}catch(x){setSync('err','Gagal memuat');render();toast('Gagal memuat: '+x.message,{err:true})}
+ try{await API.load();toast('Tersambung ke Google Sheets');location.hash='#dashboard';render()}catch(x){setSync('err','Gagal memuat');render();toast('Gagal memuat: '+x.message,{err:true})}
 }
 function backup(){const b=new Blob([JSON.stringify({app:'project-monitoring',version:1,exported:nowIso(),data:S.data},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='project-monitoring-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
@@ -78,7 +93,7 @@ const ACT={
  'te-up':el=>teMove(+el.dataset.i,-1),'te-down':el=>teMove(+el.dataset.i,1),
  'te-bulk':()=>{const lines=($('#teBulk',DLG).value||'').split('\n').map(s=>s.trim()).filter(Boolean);if(!lines.length)return;if(S.te.rows.length===1&&!S.te.rows[0].title.trim())S.te.rows=[];lines.forEach(l=>S.te.rows.push(teNewRow(l)));if(S.te.auto)teDistribute();teRender();teWarn()},
  'conn-test':()=>connTest(),
- 'demo-on':()=>{ls.set('pm-mode','demo');API.load().then(()=>{location.hash='#hari-ini';render();toast('Mode demo aktif')})},
+ 'demo-on':()=>{ls.set('pm-mode','demo');API.load().then(()=>{location.hash='#dashboard';render();toast('Mode demo aktif')})},
  'demo-reset':()=>delAsk('demo'),
  reload:()=>{API.load().then(()=>{render();toast('Data dimuat ulang')}).catch(e=>toast('Gagal memuat: '+e.message,{err:true}))},
  backup:()=>backup(),
@@ -86,6 +101,7 @@ const ACT={
 };
 const FORMS={
  qa:()=>quickAdd(),
+ dnote:()=>quickNote(),
  bulk:f=>{const lines=$('#bulk').value.split('\n').map(s=>s.trim()).filter(Boolean);if(!lines.length)return toast('Tulis dulu pekerjaannya',{err:true});tasksEdit(f.dataset.id,lines)},
  note:()=>{const e=noteSave({body:$('#nb').value.trim(),kind:segVal('nk'),projectId:$('#np').value,areaId:$('#na')?$('#na').value:'',taskId:$('#nt').value,pinned:$('#npin').checked});if(e)toast(e,{err:true})},
  'note-dlg':f=>{const o={id:f.dataset.id,body:val('dnB'),kind:segVal('dnk'),projectId:val('dnP'),areaId:val('dnA'),taskId:val('dnT'),pinned:$('#dnPin',DLG).checked};if(!o.body)return setErr('dnErr','Catatan masih kosong');closeDlg();noteSave(o)},
@@ -112,7 +128,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.
 document.addEventListener('input',e=>{
  const el=e.target,d=el.dataset||{};
  if(el.tagName==='TEXTAREA'&&el.maxLength>0){let c=el.nextElementSibling;if(!c||!c.classList.contains('cnt')){c=document.createElement('small');c.className='cnt mute';c.style.cssText='display:block;text-align:right;font-size:12px;font-weight:400';el.after(c)}c.textContent=el.value.length>el.maxLength*0.85?el.value.length.toLocaleString('id-ID')+' / '+el.maxLength.toLocaleString('id-ID')+' karakter':''}
- if(d.in==='qa'){S.ui.qa=el.value;const c=$('#qaChips');if(c)c.innerHTML=qaChips(el.value);return}
+ if(d.in==='dn'){S.ui.dn=el.value;const c=$('#dnChips');if(c)c.innerHTML=dnChips(el.value);return}
  if(d.in==='nq'){S.ui.noteQ=el.value;const b=$('#tlbox');if(b)b.innerHTML=timelineHTML({filter:S.ui.noteFilter,q:S.ui.noteQ});return}
  if(d.in==='upV')return upRefresh();
  if(d.in==='rvV')return rvRefresh();

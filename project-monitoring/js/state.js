@@ -1,7 +1,7 @@
 'use strict';
 /* ========== state ========== */
 const emptyData=()=>{const o={};TABLES.forEach(t=>o[t]=[]);return o};
-const S={data:emptyData(),ver:0,route:'hari-ini',param:null,area:'all',loaded:false,ui:{view:'daftar',noteFilter:'semua',noteQ:'',curveP:'all',sort:'telat'}};
+const S={data:emptyData(),ver:0,route:'dashboard',param:null,area:'all',loaded:false,ui:{view:'daftar',noteFilter:'semua',noteQ:'',curveP:'all',sort:'telat'}};
 function normRow(t,r){const o={};COLS[t].forEach(c=>{const v=r?r[c]:'';o[c]=v==null?'':String(v)});return o}
 function setData(d){const n=emptyData();TABLES.forEach(t=>{n[t]=((d&&d[t])||[]).filter(r=>r&&r.id).map(r=>normRow(t,r))});S.data=n;S.ver++}
 function applyOps(ops){ops.forEach(op=>{const arr=S.data[op.table];if(!arr)return;if(op.op==='upsert'){const r=normRow(op.table,op.row);const i=arr.findIndex(x=>x.id===r.id);if(i>=0)arr[i]=r;else arr.push(r)}else if(op.op==='delete'){const i=arr.findIndex(x=>x.id===op.id);if(i>=0)arr.splice(i,1)}});S.ver++}

@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project Monitoring</title>
+<title>Project Monitoring Beta</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-title" content="PM Beta">
 <meta name="description" content="Papan kerja pribadi: area, divisi, proyek, pekerjaan, kurva S, catatan dan force majeure.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,9 +21,9 @@
 <div id="keyBar" class="demobar" style="background:var(--red);color:#fff" hidden>Kode rahasia berubah — perbarui di <a href="#atur" style="color:#fff">Atur</a>. Perubahan lo tetap disimpan di browser dan dikirim setelah kodenya benar.</div>
 <header class="top">
  <div class="bar">
-  <div class="brand"><a class="H" href="#hari-ini">Project Monitoring</a><small id="today"></small><span id="sync" class="sync"><i></i><span>Siap</span></span><button type="button" id="pend" class="sync err" data-act="retry" hidden style="background:transparent;border:0;cursor:pointer;color:#FFB199;text-decoration:underline"></button></div>
+  <div class="brand"><a class="H logo" href="#dashboard"><img src="icon.svg" alt="" width="30" height="30">Project Monitoring <span class="beta">Beta</span></a><small id="today"></small><span id="sync" class="sync"><i></i><span>Siap</span></span><button type="button" id="pend" class="sync err" data-act="retry" hidden style="background:transparent;border:0;cursor:pointer;color:#FFB199;text-decoration:underline"></button></div>
   <nav class="nav" aria-label="Menu utama">
-   <a href="#hari-ini" data-r="hari-ini">Hari ini</a>
+   <a href="#dashboard" data-r="dashboard">Dashboard</a>
    <a href="#proyek" data-r="proyek">Proyek</a>
    <a href="#kurva-s" data-r="kurva-s">Kurva S</a>
    <a href="#catatan" data-r="catatan">Catatan</a>
@@ -28,7 +34,7 @@
 </header>
 <main id="app" class="wrap"><p class="mute">Memuat…</p></main>
 <nav class="bnav" aria-label="Menu bawah">
- <a href="#hari-ini" data-r="hari-ini">Hari ini</a>
+ <a href="#dashboard" data-r="dashboard">Dashboard</a>
  <a href="#proyek" data-r="proyek">Proyek</a>
  <a href="#kurva-s" data-r="kurva-s">Kurva S</a>
  <a href="#catatan" data-r="catatan">Catatan</a>
@@ -43,7 +49,7 @@
 <script src="js/api.js"></script>
 <script src="js/ui/toast-tips.js"></script>
 <script src="js/ui/shared.js"></script>
-<script src="js/pages/hari-ini.js"></script>
+<script src="js/pages/dashboard.js"></script>
 <script src="js/pages/proyek.js"></script>
 <script src="js/pages/detail-proyek.js"></script>
 <script src="js/pages/kurva-s.js"></script>
